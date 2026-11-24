@@ -25,7 +25,7 @@ Jumlah penolakan donor akibat HB berubah dari hari ke hari dan tidak konstan sep
 |---|---|---|
 | Minggu 1 | Pengumpulan data dan pembuktian non-stasioneritas | Selesai |
 | Minggu 2 | Pembagian data, baseline naif musiman, dan model SARIMA | Selesai |
-| Berikutnya | Pembangunan model LSTM | 
+| Minggu 3 | Model LSTM dan perbandingan dengan SARIMA | Selesai |
 | Berikutnya | Evaluasi dan perbandingan model |
 
 ## Ringkasan Temuan Minggu 1
@@ -58,10 +58,26 @@ Model **SARIMA(1,0,0)(0,1,1)₇** dipilih berdasarkan BIC pada data latih (d = 0
 
 SARIMA mengungguli naif musiman pada kedua strategi prediksi, tetapi selisih pada prediksi 49 langkah tergolong kecil dan periode uji hanya 49 hari.
 
+## Ringkasan Temuan Minggu 3
+
+Model LSTM (jendela 7 hari, 32 unit, dropout 0,2, *early stopping*) dibandingkan dengan SARIMA(1,0,0)(0,1,1)₇ pada data uji yang sama (49 hari).
+
+| Model | MAE | RMSE | MASE |
+|---|---|---|---|
+| Naif musiman (1 langkah) | 20,94 | 27,68 | 1,08 |
+| SARIMA (1 langkah) | 15,20 | 21,00 | 0,79 |
+| LSTM (1 langkah) | 16,71 | 20,92 | 0,87 |
+| Naif musiman (49 langkah) | 18,65 | 24,09 | 0,97 |
+| SARIMA (49 langkah) | 16,50 | 22,62 | 0,85 |
+| LSTM (49 langkah) | 15,26 | 19,36 | 0,79 |
+| Rata-rata konstan (49 langkah) | 15,46 | 20,31 | 0,80 |
+
+SARIMA sedikit lebih akurat pada prediksi 1 langkah. Pada 49 langkah, prediksi rekursif LSTM mendatar di sekitar 55 sehingga setara dengan prediktor konstan, dan hasil ini tidak membuktikan keunggulan salah satu model. Periode uji hanya 49 hari dan hanya satu deret.
+
 ## Rencana Pemodelan
 
 - **SARIMA:** differencing dan penentuan orde (orde (1,0,0)(0,1,1)₇, s = 7).
-- **LSTM:** normalisasi data (MinMax) dan windowing sesuai pola mingguan.
+-  **LSTM:** selesai pada minggu 3 (jendela 7 hari, normalisasi MinMax, 32 unit).
 - **Evaluasi:** MAE dan RMSE pada data uji, dengan pembagian data berurutan menurut waktu.
 
 ## Struktur Repositori
@@ -70,8 +86,9 @@ SARIMA mengungguli naif musiman pada kedua strategi prediksi, tetapi selisih pad
 .
 ├── README.md
 ├── data_tolak_hb.csv
-└── 01_eksplorasi_data_dan_stasioneritas.ipynb
-└── Progress_Pertemuan_12_P02_pembagian_data_baseline_dan_sarima.ipynb
+├── 01_eksplorasi_data_dan_stasioneritas.ipynb
+├── 02_pembagian_data_baseline_dan_sarima.ipynb
+└── 03_lstm_dan_perbandingan_model.ipynb
 ```
 
 ## Library
