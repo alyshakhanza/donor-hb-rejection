@@ -26,7 +26,7 @@ Jumlah penolakan donor akibat HB berubah dari hari ke hari dan tidak konstan sep
 | Minggu 1 | Pengumpulan data dan pembuktian non-stasioneritas | Selesai |
 | Minggu 2 | Pembagian data, baseline naif musiman, dan model SARIMA | Selesai |
 | Minggu 3 | Model LSTM dan perbandingan dengan SARIMA | Selesai |
-| Berikutnya | Evaluasi dan perbandingan model |
+| Final | Notebook akhir dan poster A1 | Selesai |
 
 ## Ringkasan Temuan Minggu 1
 
@@ -74,6 +74,14 @@ Model LSTM (jendela 7 hari, 32 unit, dropout 0,2, *early stopping*) dibandingkan
 
 SARIMA sedikit lebih akurat pada prediksi 1 langkah. Pada 49 langkah, prediksi rekursif LSTM mendatar di sekitar 55 sehingga setara dengan prediktor konstan, dan hasil ini tidak membuktikan keunggulan salah satu model. Periode uji hanya 49 hari dan hanya satu deret.
 
+## Kesimpulan
+
+Tidak ada bukti bahwa SARIMA atau LSTM lebih baik secara konsisten pada data ini. SARIMA sedikit lebih akurat pada prediksi 1 langkah, sedangkan pada prediksi 49 langkah LSTM setara dengan prediktor konstan. Hasil hanya berlaku untuk satu deret waktu dan 49 hari uji.
+
+## Poster
+
+Poster A1 portrait tersedia di berkas [`24083010123_Final_Poster_ADW_kelas_A.pdf`](24083010123_Final_Poster_ADW_kelas_A.pdf).
+
 ## Rencana Pemodelan
 
 - **SARIMA:** differencing dan penentuan orde (orde (1,0,0)(0,1,1)₇, s = 7).
@@ -88,12 +96,14 @@ SARIMA sedikit lebih akurat pada prediksi 1 langkah. Pada 49 langkah, prediksi r
 ├── data_tolak_hb.csv
 ├── 01_eksplorasi_data_dan_stasioneritas.ipynb
 ├── 02_pembagian_data_baseline_dan_sarima.ipynb
-└── 03_lstm_dan_perbandingan_model.ipynb
+├── 03_lstm_dan_perbandingan_model.ipynb
+├── 24083010123_Final_Notebook.ipynb
+└── 24083010123_Final_Poster_ADW_kelas_A.pdf
 ```
 
 ## Library
 
-Python 3, `pandas`, `matplotlib`, `statsmodels` (STL, ACF, ADF, KPSS). Dijalankan di Google Colab.
+Python 3, `pandas`, `numpy`, `matplotlib`, `statsmodels` (STL, ACF, ADF, KPSS, SARIMAX), `scikit-learn`, dan `tensorflow` (Keras). Dijalankan di Google Colab.
 
 ## Penulis
 
